@@ -7,6 +7,7 @@
 <title>Paper Annotation Converter</title>
 <style>
 :root{--bg:#f7f6f1;--surface:#fff;--ink:#29362d;--muted:#69746b;--line:#dedfd8;--green:#526a45;--light:#e5eddf;--soft:#f1f3ed;--danger:#a34f4f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;font-size:15px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #819b72;outline-offset:2px}.wrap{max-width:1300px;margin:auto;padding:28px 28px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:24px}.brand{display:flex;align-items:center;gap:13px}.mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--light);border:1px solid #c8d7be;font:600 24px Georgia;color:var(--green)}h1{font-size:25px;letter-spacing:-.7px;margin:0;line-height:1.2}header p{margin:5px 0 0;color:var(--muted);font-size:13px}.privacy{color:var(--green);font-size:13px;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}.section{padding:20px;border-bottom:1px solid var(--line)}.section:last-child{border:0}h2{font-size:16px;margin:0 0 13px;letter-spacing:-.3px}.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px dashed #a7b69e;background:#f6f8f3;border-radius:12px;padding:19px 10px;gap:5px;min-height:102px;cursor:pointer;color:var(--green);text-align:center}.drop strong{font-size:15px}.drop small,.hint{font-size:12px;color:var(--muted)}.drop.drag{background:#dfead7}.fileinput{position:absolute;width:1px;height:1px;opacity:0}.filelist{display:grid;gap:6px;margin-top:10px;max-height:160px;overflow:auto}.fileitem{display:flex;gap:5px;min-width:0}.fileitem .selectfile{flex:1;text-align:left;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--ink)}.fileitem .selectfile.active{border-color:#819b72;background:#edf4e8}.remove{border:0;background:transparent;color:var(--muted);width:36px;font-size:16px}.field{margin-top:15px}.field:first-child{margin-top:0}.fieldlabel{display:flex;justify-content:space-between;font-size:13px;font-weight:650;margin-bottom:8px}.fieldlabel output{color:var(--green);font-variant-numeric:tabular-nums}.segments{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#f1f2ee;border-radius:9px;padding:4px}.segments button{min-width:0;border:1px solid transparent;border-radius:7px;padding:8px 3px;background:transparent;min-height:42px;font-size:13px;color:var(--muted)}.segments button.active{background:white;border-color:#d8e0d2;color:var(--green);font-weight:650;box-shadow:0 1px 3px #0000000c}input[type=range]{width:100%;accent-color:var(--green);height:30px;margin:0;cursor:pointer}input[type=range]::-webkit-slider-thumb{min-width:18px}.rangeends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.theme{padding:8px 3px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;min-height:68px}.theme.active{border:2px solid var(--green);padding:7px 2px}.swatch{width:34px;height:19px;border-radius:4px;border:1px solid #ccc;background:var(--sample)}.primary,.secondary{border-radius:10px;padding:12px 14px;min-height:46px;font-weight:650}.primary{background:var(--green);color:white;border:1px solid var(--green)}.primary:not(:disabled):hover{background:#455a3b}.secondary{background:white;border:1px solid #cfd8c9;color:var(--green)}.full{width:100%}.hint{margin:8px 0 0}.previewhead{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.previewhead h2{margin:0}.pager{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}.pager button{width:38px;height:38px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--green);font-size:20px}.stage{background:#e9ebe6;padding:24px;min-height:455px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.stage canvas{display:block;max-width:100%;height:auto;box-shadow:0 5px 20px #21302020;max-height:690px;object-fit:contain}.stage .empty{color:#677366;text-align:center;max-width:300px;padding:34px 15px}.empty .papericon{margin:0 auto 19px;width:90px;height:110px;border:1px solid #b6bfaf;background:linear-gradient(90deg,#fff 60%,#e5eddf 60%);box-shadow:0 4px 8px #0000000c;position:relative}.papericon:before{content:"";position:absolute;left:12px;top:18px;width:35px;height:2px;background:#aeb9a7;box-shadow:0 11px #aeb9a7,0 22px #aeb9a7,0 33px #aeb9a7,0 44px #aeb9a7,0 55px #aeb9a7}.empty strong{display:block;margin-bottom:5px;color:#354336}.previewfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:12px 20px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}.result{margin-top:20px;padding:20px}.result h2{margin-bottom:10px}.resultrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}.resultname{font-size:13px;overflow-wrap:anywhere}.resultname small{display:block;color:var(--muted)}.resultbtns{display:flex;gap:6px;flex-wrap:wrap}.resultbtns button{padding:8px 11px;min-height:40px;font-size:13px}#status{min-height:20px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.error{color:var(--danger)!important}progress{width:100%;accent-color:var(--green);height:9px;margin:8px 0}footer{margin-top:20px;color:var(--muted);font-size:12px}.onlypwa{display:none}body.pwa .onlypwa{display:block}button[hidden],[hidden]{display:none!important}@media(max-width:800px){.wrap{padding:18px 14px 30px}.layout{grid-template-columns:1fr}.stage{min-height:350px;padding:14px}.privacy{display:none}.previewhead{padding:13px}.section{padding:16px}header h1{font-size:21px}.resultrow{grid-template-columns:1fr}.result{padding:16px}.resultbtns button{flex:1}.stage canvas{max-height:550px}}
+.urlimport{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.urlrow{display:flex;align-items:stretch;gap:6px}.urlrow input{width:0;min-width:0;flex:1;padding:9px 10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:white;font-size:16px;min-height:44px}.urlrow .secondary{padding:8px 10px;white-space:nowrap;font-size:13px;min-height:44px}#urlstatus{overflow-wrap:anywhere}#urlstatus:empty{display:none}
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
 </head>
@@ -15,7 +16,7 @@
 <header><div class="brand"><div class="mark">P</div><div><h1>Paper Annotation Converter</h1><p>논문 PDF 여백 편집기</p></div></div><div class="privacy">파일은 기기 안에서만 처리됩니다</div></header>
 <div class="layout">
 <aside class="panel">
-<div class="section"><h2>PDF 파일</h2><label class="drop" id="drop" for="picker"><strong>PDF 파일 선택</strong><small>파일 앱에서 선택하거나 드래그</small><input id="picker" class="fileinput" type="file" accept="application/pdf,.pdf" multiple></label><div class="filelist" id="filelist"></div></div>
+<div class="section"><h2>PDF 파일</h2><label class="drop" id="drop" for="picker"><strong>PDF 파일 선택</strong><small>파일 앱에서 선택하거나 드래그</small><input id="picker" class="fileinput" type="file" accept="application/pdf,.pdf" multiple></label><form class="urlimport" id="urlform" novalidate><label class="fieldlabel" for="pdfurl">PDF URL 불러오기</label><div class="urlrow"><input id="pdfurl" type="url" inputmode="url" placeholder="https://…/paper.pdf" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="urlhint"><button class="secondary" type="submit" id="urlimport">불러오기</button></div><p class="hint" id="urlhint">직접 PDF 링크를 붙여넣으세요. 외부 접근이 허용된 주소만 가능합니다.</p><p class="hint" id="urlstatus" role="status" aria-live="polite"></p></form><div class="filelist" id="filelist"></div></div>
 <div class="section"><h2>여백 설정</h2>
 <div class="field"><span class="fieldlabel">위치</span><div class="segments" id="side"><button data-value="left">왼쪽</button><button data-value="right" class="active">오른쪽</button><button data-value="both">양쪽</button></div></div>
 <div class="field"><label class="fieldlabel" for="ratio">필기 영역 비율 <output id="ratioValue">40%</output></label><input id="ratio" type="range" min="10" max="70" step="1" value="40"><div class="rangeends"><span>10%</span><span>70%</span></div></div>
@@ -29,7 +30,7 @@
 <div class="previewfoot"><span id="previewInfo">원문 60% · 필기 40%</span><span id="dimensions"></span></div></article>
 <article class="panel result" id="results" hidden><h2>변환된 PDF</h2><div id="outputlist"></div><p class="hint">공유를 누른 뒤 Goodnotes를 선택하세요. 공유가 지원되지 않으면 저장 후 Goodnotes에서 가져오기를 이용하세요.</p></article>
 </main></div>
-<footer>Paper Annotation Converter 1.0 · PDF 원본의 텍스트와 이미지 보존을 우선합니다. 암호화된 PDF 및 일부 손상된 PDF는 변환할 수 없습니다. <span class="onlypwa" id="offlinestatus"></span></footer>
+<footer>Paper Annotation Converter 1.1 · PDF 원본의 텍스트와 이미지 보존을 우선합니다. 암호화된 PDF 및 일부 손상된 PDF는 변환할 수 없습니다. <span class="onlypwa" id="offlinestatus"></span></footer>
 </div>
 <script>/* pdf-lib 1.17.1 and dependencies; see bundled license. */
 (function(){const m=[function(module,exports,__r){
@@ -28513,6 +28514,65 @@ function renderList(){
 }
 async function addFiles(fs){if(state.busy)return;const found=[...fs].filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name));if(!found.length){status('PDF 파일을 선택해 주세요.',true);return}const existing=new Set(state.files.map(f=>f.name+f.size+f.lastModified));for(const f of found)if(!existing.has(f.name+f.size+f.lastModified)){state.files.push(f);existing.add(f.name+f.size+f.lastModified)}chooseIndex(state.selected<0?0:state.selected);status(state.files.length+'개 파일 선택');}
 $('picker').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+// Direct HTTPS PDF import. No proxy, no credentials, no remote conversion.
+const URL_MAX_BYTES=100*1024*1024;
+function urlStatus(t,err=false){const el=$('urlstatus');el.textContent=t;el.classList.toggle('error',err);}
+function pdfURLName(response,requested){
+ const cd=response.headers.get('Content-Disposition')||'';
+ let name='';
+ const utf=cd.match(/filename\*\s*=\s*UTF-8'[^']*'([^;]+)/i);
+ if(utf)try{name=decodeURIComponent(utf[1].trim().replace(/^"|"$/g,''));}catch{}
+ if(!name){const plain=cd.match(/filename\s*=\s*(?:"([^"]*)"|([^;]+))/i);if(plain)name=(plain[1]||plain[2]||'').trim();}
+ if(!name){try{const finalURL=new URL(response.url||requested);name=decodeURIComponent(finalURL.pathname.split('/').pop()||'');}catch{}}
+ name=name.replace(/[\x00-\x1f\x7f<>:"/\\|?*]/g,'_').trim().replace(/^\.+|\.+$/g,'');
+ if(!name||/^pdf$/i.test(name))name='paper';
+ if(!/\.pdf$/i.test(name))name+='.pdf';
+ return name.length>180?name.slice(0,176)+'.pdf':name;
+}
+async function readRemotePDF(response,controller){
+ const declared=Number(response.headers.get('Content-Length')||0);
+ if(declared>URL_MAX_BYTES){controller.abort();throw Error('URL로 불러오는 PDF는 100 MB 이하만 지원합니다.');}
+ let bytes;
+ if(response.body&&typeof response.body.getReader==='function'){
+  const reader=response.body.getReader(),parts=[];let total=0;
+  try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;
+    if(total>URL_MAX_BYTES){controller.abort();throw Error('URL로 불러오는 PDF는 100 MB 이하만 지원합니다.');}
+    parts.push(value);}
+  }finally{reader.releaseLock();}
+  bytes=new Uint8Array(total);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.byteLength;}
+ }else{bytes=new Uint8Array(await response.arrayBuffer());if(bytes.length>URL_MAX_BYTES)throw Error('URL로 불러오는 PDF는 100 MB 이하만 지원합니다.');}
+ const header=new TextDecoder('ascii').decode(bytes.subarray(0,1024));
+ if(!/%PDF-\d\.\d/.test(header))throw Error('PDF 원문이 아닌 페이지입니다. 논문 소개나 DOI 주소 대신 PDF 직접 링크를 사용하세요.');
+ return bytes;
+}
+$('urlform').addEventListener('submit',async event=>{
+ event.preventDefault();if(state.busy)return;
+ const raw=$('pdfurl').value.trim();let url;
+ try{url=new URL(raw);if(url.protocol!=='https:'||url.username||url.password)throw Error();url.hash='';}
+ catch{urlStatus('유효한 HTTPS PDF 주소를 입력하세요.',true);return;}
+ if(navigator.onLine===false){urlStatus('URL 불러오기에는 인터넷 연결이 필요합니다.',true);return;}
+ setBusy(true);urlStatus('PDF 불러오는 중…');
+ const controller=new AbortController();let timedOut=false;
+ const timeout=setTimeout(()=>{timedOut=true;controller.abort();},90000);
+ let newFile=null;
+ try{
+  const response=await fetch(url.href,{mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+  if(!response.ok)throw Error('PDF 다운로드 실패 (HTTP '+response.status+'). 공개 PDF 직접 링크인지 확인하세요.');
+  const bytes=await readRemotePDF(response,controller);
+  clearTimeout(timeout);
+  let doc;try{doc=await PDFLib.PDFDocument.load(bytes,{updateMetadata:false});if(!doc.getPageCount())throw Error();}
+  catch{throw Error('PDF를 열 수 없습니다. 암호화되었거나 손상된 파일일 수 있습니다.');}
+  newFile=new File([bytes],pdfURLName(response,url.href),{type:'application/pdf'});
+ }catch(e){
+  urlStatus(timedOut?'다운로드 시간이 초과되었습니다. 다시 시도하세요.':e instanceof TypeError?'주소에 접근할 수 없습니다. 출판사 서버의 외부 접근(CORS) 차단 또는 네트워크 문제일 수 있습니다. PDF를 저장한 뒤 파일 선택을 이용하세요.':e.message||'PDF 불러오기에 실패했습니다.',true);
+ }finally{clearTimeout(timeout);setBusy(false);}
+ if(newFile){
+  await addFiles([newFile]);
+  const index=state.files.indexOf(newFile);
+  if(index>=0&&state.selected!==index)chooseIndex(index);
+  $('pdfurl').value='';urlStatus('PDF 불러오기 완료 · '+newFile.name);
+ }
+});
 for(const e of ['dragenter','dragover'])$('drop').addEventListener(e,event=>{event.preventDefault();$('drop').classList.add('drag')});
 for(const e of ['dragleave','drop'])$('drop').addEventListener(e,event=>{event.preventDefault();$('drop').classList.remove('drag')});
 $('drop').addEventListener('drop',e=>addFiles(e.dataTransfer.files));
@@ -28541,7 +28601,7 @@ async function drawPreview(token,force){
   empty.hidden=true;canvas.hidden=false;$('dimensions').textContent=(g.total/MM).toFixed(1)+' × '+(h/MM).toFixed(1)+' mm';
  }catch(e){if(token!==state.renderToken)return;canvas.hidden=true;empty.hidden=false;empty.querySelector('strong').textContent='PDF를 열 수 없습니다';status(e.message||'읽을 수 없는 PDF입니다.',true);updatePager(0);}
 }
-function setBusy(b){state.busy=b;$('picker').disabled=b;for(const el of document.querySelectorAll('#side button,#pattern button,#theme button,#ratio'))el.disabled=b;$('spacing').disabled=b||settings.pattern==='blank';renderList();}
+function setBusy(b){state.busy=b;$('picker').disabled=b;$('pdfurl').disabled=b;$('urlimport').disabled=b;for(const el of document.querySelectorAll('#side button,#pattern button,#theme button,#ratio'))el.disabled=b;$('spacing').disabled=b||settings.pattern==='blank';renderList();}
 function download(r){const a=document.createElement('a');const url=URL.createObjectURL(r.file);a.href=url;a.download=r.file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 async function share(r){try{if(!navigator.share||!navigator.canShare?.({files:[r.file]})){status('이 실행 환경은 파일 공유를 지원하지 않습니다. 저장 버튼을 사용하세요.');return}await navigator.share({files:[r.file]})}catch(e){if(e.name!=='AbortError')status('파일 공유 실패. 저장 버튼을 이용하세요.',true)}}
 function resultsUI(){const list=$('outputlist');list.replaceChildren();state.results.forEach(r=>{const row=document.createElement('div');row.className='resultrow';const txt=document.createElement('div');txt.className='resultname';txt.textContent=r.file.name;const sub=document.createElement('small');sub.textContent=r.pages+'페이지 · '+fmtSize(r.file.size);txt.append(sub);const buttons=document.createElement('div');buttons.className='resultbtns';const save=document.createElement('button');save.className='secondary';save.textContent='PDF 저장';save.onclick=()=>download(r);const send=document.createElement('button');send.className='primary';send.textContent='공유 / Goodnotes';send.onclick=()=>share(r);buttons.append(save,send);row.append(txt,buttons);list.append(row)});$('results').hidden=!state.results.length}
